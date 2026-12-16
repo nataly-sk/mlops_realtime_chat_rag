@@ -1,0 +1,70 @@
+name: nimbusdesk-agent
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16@sha256:a132765ec351c65111b5b675928a3a0515a466a40f97277329db8b8209ad8bc9
+    environment:
+      POSTGRES_PASSWORD: nimbus-local
+      POSTGRES_DB: nimbus
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nimbus"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes: ["db:/var/lib/postgresql/data"]
+  ollama:
+    image: ollama/ollama:0.6.8@sha256:50ab2378567a62b811a2967759dd91f254864c3495cbe50576bd8a85bc6edd56
+    profiles: ["local"]
+    environment:
+      OLLAMA_CONTEXT_LENGTH: "8192"
+      OLLAMA_NUM_PARALLEL: "4"
+      OLLAMA_MAX_LOADED_MODELS: "2"
+    volumes: ["./.models:/root/.ollama/models"]
+  litellm:
+    image: ghcr.io/berriai/litellm:main-v1.81.3-stable@sha256:3d80908e35230a0dfb58051ae4e2847371b2a327b44e105e79b8c4f67a65596c
+    profiles: ["local"]
+    environment:
+      UPSTREAM_MODEL: openai/${LLM_MODEL:-qwen2.5:3b}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-local}
+      TOKEN_GATEWAY: ${TOKEN_GATEWAY:?run make .env}
+    command: ["--config", "/app/nimbus.yaml", "--port", "4000"]
+    volumes: ["./conf/litellm_config.yaml:/app/nimbus.yaml:ro"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health/liveliness', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 48
+  domain:
+    build: .
+    image: nimbusdesk-agent-app
+    env_file: [.env]
+    command: ["uvicorn","nimbus.api.domain:app","--host","0.0.0.0","--port","8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+  agent:
+    build: .
+    image: nimbusdesk-agent-app
+    env_file: [.env]
+    environment:
+      ACTIVE_CONFIG: ${CONFIG:-baseline}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/live', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_healthy
+    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+    volumes: ["./results:/app/results"]
+volumes:
+  db:

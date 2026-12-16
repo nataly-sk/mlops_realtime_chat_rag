@@ -1,0 +1,19 @@
+python3 -m tools.restart_check
+ Container nimbusdesk-agent-agent-1  Restarting
+ Container nimbusdesk-agent-agent-1  Started
+ Container nimbusdesk-agent-db-1  Running
+ Container nimbusdesk-agent-domain-1  Running
+ Container nimbusdesk-agent-agent-1  Running
+ Container nimbusdesk-agent-db-1  Waiting
+ Container nimbusdesk-agent-db-1  Healthy
+ Container nimbusdesk-agent-domain-1  Waiting
+ Container nimbusdesk-agent-db-1  Waiting
+ Container nimbusdesk-agent-db-1  Healthy
+ Container nimbusdesk-agent-domain-1  Healthy
+ Container nimbusdesk-agent-agent-1  Waiting
+ Container nimbusdesk-agent-db-1  Waiting
+ Container nimbusdesk-agent-domain-1  Waiting
+ Container nimbusdesk-agent-db-1  Healthy
+ Container nimbusdesk-agent-agent-1  Healthy
+ Container nimbusdesk-agent-domain-1  Healthy
+{"history_before": [{"id": "50ae1bdc-d3ac-4531-b152-65456da687c7", "state": "completed", "question": "Какую ОС я просил запомнить?", "answer": "Сохранённое предпочтение: инструкции для Linux.", "config": "baseline"}], "history_after": [{"id": "50ae1bdc-d3ac-4531-b152-65456da687c7", "state": "completed", "question": "Какую ОС я просил запомнить?", "answer": "Сохранённое предпочтение: инструкции для Linux.", "config": "baseline"}], "new_dialog": "Сохранённое предпочтение: инструкции для Linux.\n{'http_status': 200, 'request': {'id': 'fc09df4c-0c99-4cce-b67d-45f4d0dd31d2', 'config': 'baseline'}, 'done': {'id': 'fc09df4c-0c99-4cce-b67d-45f4d0dd31d2', 'state': 'completed', 'error': None}}"}

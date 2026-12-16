@@ -1,0 +1,6 @@
+context_bytes: 4400
+max_tools: 4
+deadline_s: 240
+llm_timeout_s: 110
+parallel: 8
+schema: "2"

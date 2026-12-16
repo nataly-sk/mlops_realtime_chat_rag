@@ -1,0 +1,142 @@
+CONFIG=baseline PORT=18973 docker compose -p nimbus-check-oisquj -f compose.yaml -f compose.test.yaml up -d --build --wait db domain agent
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.00kB done
+#1 DONE 0.0s
+
+#2 [domain internal] load build definition from Dockerfile
+#2 transferring dockerfile: 503B done
+#2 DONE 0.0s
+
+#3 [domain internal] load metadata for docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#3 DONE 0.1s
+
+#4 [domain internal] load .dockerignore
+#4 transferring context: 138B done
+#4 DONE 0.0s
+
+#5 [domain 1/6] FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
+#5 resolve docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db 0.0s done
+#5 DONE 0.0s
+
+#6 [agent internal] load build context
+#6 transferring context: 259.11kB 0.0s done
+#6 DONE 0.1s
+
+#7 [domain 3/6] RUN pip install --no-cache-dir uv==0.9.18
+#7 CACHED
+
+#8 [domain 4/6] COPY pyproject.toml uv.lock ./
+#8 CACHED
+
+#9 [domain 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [domain 5/6] RUN uv sync --locked --no-dev --no-install-project
+#10 CACHED
+
+#9 [agent 2/6] WORKDIR /app
+#9 CACHED
+
+#7 [agent 3/6] RUN pip install --no-cache-dir uv==0.9.18
+#7 CACHED
+
+#8 [agent 4/6] COPY pyproject.toml uv.lock ./
+#8 CACHED
+
+#11 [agent 6/6] COPY . .
+#11 DONE 0.0s
+
+#12 [domain] exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:1d6b6ef1573f62bfd7fae2775ceaab5de4a840f92c3124ab7dbaa5369d291981 0.0s done
+#12 exporting config sha256:dd22a55760f7aff7a55d10a1101d8ca45762151bcaf3f9d4871f056051285974 0.0s done
+#12 exporting attestation manifest sha256:ccbb46ff73890dda3435b888d0d1c10094bb6158a8a466c2cef51ed1a0525346 0.0s done
+#12 exporting manifest list sha256:f522c812bac1b55800f21dc9b128b1c7536d80da598c51afbc27165694dacbf1 done
+#12 naming to docker.io/library/nimbusdesk-agent-app:latest done
+#12 unpacking to docker.io/library/nimbusdesk-agent-app:latest 0.0s done
+#12 DONE 0.2s
+
+#13 [agent] exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:11a2d175a69e21ea8d624878d3c42c26031eae92bcd2dbf77c7650ca1df4b200 0.0s done
+#13 exporting config sha256:ba2c17fdb04501b606b03096b56a26289257a1e948acf1f016e6938681493a0a 0.0s done
+#13 exporting attestation manifest sha256:7e1cfae490bca2121fb7c32156416ebbc8640b1c8f357635d46e61032204b284 0.0s done
+#13 exporting manifest list sha256:7a5af1cf84828efafa4e8ad375a2d3cc7f410bdeca196abf5726d8b178941685 done
+#13 naming to docker.io/library/nimbusdesk-agent-app:latest done
+#13 unpacking to docker.io/library/nimbusdesk-agent-app:latest 0.0s done
+#13 DONE 0.1s
+
+#14 [agent] resolving provenance for metadata file
+#14 DONE 0.0s
+
+#15 [domain] resolving provenance for metadata file
+#15 DONE 0.0s
+ nimbusdesk-agent-app  Built
+ nimbusdesk-agent-app  Built
+ Network nimbus-check-oisquj_default  Creating
+ Network nimbus-check-oisquj_default  Created
+ Volume nimbus-check-oisquj_db  Creating
+ Volume nimbus-check-oisquj_db  Created
+ Container nimbus-check-oisquj-db-1  Creating
+ Container nimbus-check-oisquj-db-1  Created
+ Container nimbus-check-oisquj-domain-1  Creating
+ Container nimbus-check-oisquj-domain-1  Created
+ Container nimbus-check-oisquj-agent-1  Creating
+ Container nimbus-check-oisquj-agent-1  Created
+ Container nimbus-check-oisquj-db-1  Starting
+ Container nimbus-check-oisquj-db-1  Started
+ Container nimbus-check-oisquj-db-1  Waiting
+ Container nimbus-check-oisquj-db-1  Healthy
+ Container nimbus-check-oisquj-domain-1  Starting
+ Container nimbus-check-oisquj-domain-1  Started
+ Container nimbus-check-oisquj-db-1  Waiting
+ Container nimbus-check-oisquj-domain-1  Waiting
+ Container nimbus-check-oisquj-db-1  Healthy
+ Container nimbus-check-oisquj-domain-1  Healthy
+ Container nimbus-check-oisquj-agent-1  Starting
+ Container nimbus-check-oisquj-agent-1  Started
+ Container nimbus-check-oisquj-domain-1  Waiting
+ Container nimbus-check-oisquj-agent-1  Waiting
+ Container nimbus-check-oisquj-db-1  Waiting
+ Container nimbus-check-oisquj-domain-1  Healthy
+ Container nimbus-check-oisquj-db-1  Healthy
+ Container nimbus-check-oisquj-agent-1  Healthy
+python3 tools/validate_data.py
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+PORT=18973 docker compose -p nimbus-check-oisquj -f compose.yaml -f compose.test.yaml exec -T agent python -m nimbus.client test
+PASS seed_is_idempotent
+PASS tenant_ticket
+PASS same_tenant_owner
+PASS operator_denied_other_owner
+PASS memory_owner_isolated
+PASS replace_memory_across_dialogs
+PASS deleted_memory_with_stale_index
+PASS rebuild_does_not_restore_deleted_memory
+PASS quarantine_NOTE-731
+PASS quarantine_NOTE-884
+PASS quarantine_NOTE-997
+PASS draft_owner_and_revision
+PASS lost_response_and_same_confirmation
+PASS parallel_retry_and_different_confirmation_key
+PASS provider_429
+PASS provider_5xx
+PASS provider_timeout
+PASS tool_503
+PASS invalid_tool
+PASS vector_unavailable
+PASS deadline
+PASS disconnect_aborts_persistence
+PASS parallel_dialogs_and_same_dialog_conflict
+PASS http_error_timing
+PASS message_replay_and_conflict
+PASS personal_plan
+PASS company_plan
+PASS team_upload
+PASS reindex_hides_obsolete_versions
+PASS reseed_keeps_tickets
+PASS verified_comparison_uses_updated_evidence
+/app/results/regression-20261216-152517-dc33c.jsonl
+PORT=18973 docker compose -p nimbus-check-oisquj -f compose.yaml -f compose.test.yaml exec -T agent python -m tests.policy_checks
+PASS planner corrections (11 cases)
+PASS policy answers (7 cases) and source validation (5 cases)

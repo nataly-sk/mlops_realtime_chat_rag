@@ -1,0 +1,11 @@
+services:
+  ollama:
+    scale: 0  # Модели обслуживает tools/metal.sh на Mac.
+  litellm:
+    environment:
+      LLM_BASE_URL: http://host.docker.internal:11439/v1
+  agent:
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11439
+      EMBEDDING_BASE_URL: http://host.docker.internal:11439/v1
+      LLM_BASE_URL: http://host.docker.internal:11439/v1

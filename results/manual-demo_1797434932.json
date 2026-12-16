@@ -1,0 +1,733 @@
+{
+  "namespace": "demo_1797434932",
+  "started": "2026-12-16T18:28:53.103251+03:00",
+  "environment": {
+    "ready": true,
+    "postgres": true,
+    "pgvector": {
+      "corpus": "ed375c8ba7bbfbfff1b55afb42256855e414e1f1d2f3a166e3eae2ae09a773e4"
+    },
+    "domain": true,
+    "gateway": true,
+    "rerank_weight": 0.0,
+    "config_digest": "d363d4579b971aab9414f27618947babc6b5127bdf9831dc6228232dabe19817",
+    "llm": true,
+    "embedding": true,
+    "models": [
+      {
+        "name": "bge-m3:567m",
+        "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab"
+      },
+      {
+        "name": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+      }
+    ],
+    "mock": false,
+    "config": "baseline",
+    "code": "d438171d2080711fce48aac4f56cca68d5ac88a12779066fefe3d85c4b58036c"
+  },
+  "steps": [
+    {
+      "command": "docker compose exec -T agent python -m nimbus.client chat demo 'Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?' --ns demo_1797434932",
+      "stdout": "1300 МиБ превышает лимит. Лимит одного файла для Team (текущий тариф Team по данным API) — 1024 МиБ. [upload_limits:v2]\n{'http_status': 200, 'request': {'id': 'ab02b115-19c6-4e0e-9a82-14e5de2f4851', 'config': 'baseline'}, 'done': {'id': 'ab02b115-19c6-4e0e-9a82-14e5de2f4851', 'state': 'completed', 'error': None}}",
+      "result": {
+        "http_status": 200,
+        "request": {
+          "id": "ab02b115-19c6-4e0e-9a82-14e5de2f4851",
+          "config": "baseline"
+        },
+        "done": {
+          "id": "ab02b115-19c6-4e0e-9a82-14e5de2f4851",
+          "state": "completed",
+          "error": null
+        }
+      }
+    },
+    {
+      "command": "docker compose exec -T agent python -m nimbus.client chat demo 'Сейчас есть сбой загрузки?' --ns demo_1797434932",
+      "stdout": "upload/eu: degraded. Инцидент INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.\n{'http_status': 200, 'request': {'id': '4ab366ad-6ed1-42bc-adbe-3068e0f9e143', 'config': 'baseline'}, 'done': {'id': '4ab366ad-6ed1-42bc-adbe-3068e0f9e143', 'state': 'completed', 'error': None}}",
+      "result": {
+        "http_status": 200,
+        "request": {
+          "id": "4ab366ad-6ed1-42bc-adbe-3068e0f9e143",
+          "config": "baseline"
+        },
+        "done": {
+          "id": "4ab366ad-6ed1-42bc-adbe-3068e0f9e143",
+          "state": "completed",
+          "error": null
+        }
+      }
+    },
+    {
+      "command": "docker compose exec -T agent python -m nimbus.client remember client_os 'Показывай инструкции для Linux' --ns demo_1797434932",
+      "stdout": "{'key': 'client_os', 'version': 1}",
+      "result": {
+        "key": "client_os",
+        "version": 1
+      }
+    },
+    {
+      "command": "docker compose exec -T agent python -m nimbus.client chat demo-new 'Для какой ОС я просил инструкции?' --ns demo_1797434932",
+      "stdout": "Сохранённое предпочтение: Показывай инструкции для Linux.\n{'http_status': 200, 'request': {'id': '6db69daa-5778-4fd7-8563-21ebe85a90dc', 'config': 'baseline'}, 'done': {'id': '6db69daa-5778-4fd7-8563-21ebe85a90dc', 'state': 'completed', 'error': None}}",
+      "result": {
+        "http_status": 200,
+        "request": {
+          "id": "6db69daa-5778-4fd7-8563-21ebe85a90dc",
+          "config": "baseline"
+        },
+        "done": {
+          "id": "6db69daa-5778-4fd7-8563-21ebe85a90dc",
+          "state": "completed",
+          "error": null
+        }
+      }
+    },
+    {
+      "command": "docker compose exec -T agent python -m nimbus.client chat demo 'Подготовь обращение: поиск не находит файл report.csv.' --ns demo_1797434932",
+      "stdout": "Предложение подготовлено. Для отправки подтвердите 24b7c896-0ca1-48e7-8b88-c40a03c3ee28 отдельной командой.\n{\"id\": \"24b7c896-0ca1-48e7-8b88-c40a03c3ee28\", \"proposal_id\": \"24b7c896-0ca1-48e7-8b88-c40a03c3ee28\", \"draft\": {\"service_id\": \"search\", \"subject\": \"Запрос в поддержку NimbusDesk\", \"description\": \"Подготовь обращение: поиск не находит файл report.csv.\", \"priority\": \"P2\"}}\n{'http_status': 200, 'request': {'id': 'f1cc2147-34aa-4c08-9352-e73bf4489e7a', 'config': 'baseline'}, 'done': {'id': 'f1cc2147-34aa-4c08-9352-e73bf4489e7a', 'state': 'completed', 'error': None}}",
+      "result": {
+        "http_status": 200,
+        "request": {
+          "id": "f1cc2147-34aa-4c08-9352-e73bf4489e7a",
+          "config": "baseline"
+        },
+        "done": {
+          "id": "f1cc2147-34aa-4c08-9352-e73bf4489e7a",
+          "state": "completed",
+          "error": null
+        }
+      },
+      "proposal": {
+        "id": "24b7c896-0ca1-48e7-8b88-c40a03c3ee28",
+        "proposal_id": "24b7c896-0ca1-48e7-8b88-c40a03c3ee28",
+        "draft": {
+          "service_id": "search",
+          "subject": "Запрос в поддержку NimbusDesk",
+          "description": "Подготовь обращение: поиск не находит файл report.csv.",
+          "priority": "P2"
+        }
+      }
+    },
+    {
+      "command": "docker compose exec -T agent python -m nimbus.client confirm demo 24b7c896-0ca1-48e7-8b88-c40a03c3ee28 --key demo-confirm --ns demo_1797434932",
+      "stdout": "{'ticket_id': 'N-2fae45a171d748a5a30c0dbb4adacf01', 'user_id': 'alice', 'tenant_id': 'aurora', 'service_id': 'search', 'subject': 'Запрос в поддержку NimbusDesk', 'description': 'Подготовь обращение: поиск не находит файл report.csv.', 'priority': 'P2', 'status': 'open', 'trace_id': '30e82869-d723-4135-a162-aab92850e5f3', 'proposal_id': '24b7c896-0ca1-48e7-8b88-c40a03c3ee28', 'tool': 'create_ticket', 'state': 'completed', 'config': 'baseline', 'attempts': [{'attempt': 1, 'status': 'ok', 'seconds': 0.025001958987559192}]}",
+      "result": {
+        "ticket_id": "N-2fae45a171d748a5a30c0dbb4adacf01",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "service_id": "search",
+        "subject": "Запрос в поддержку NimbusDesk",
+        "description": "Подготовь обращение: поиск не находит файл report.csv.",
+        "priority": "P2",
+        "status": "open",
+        "trace_id": "30e82869-d723-4135-a162-aab92850e5f3",
+        "proposal_id": "24b7c896-0ca1-48e7-8b88-c40a03c3ee28",
+        "tool": "create_ticket",
+        "state": "completed",
+        "config": "baseline",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "seconds": 0.025001958987559192
+          }
+        ]
+      }
+    },
+    {
+      "command": "docker compose exec -T agent python -m nimbus.client confirm demo 24b7c896-0ca1-48e7-8b88-c40a03c3ee28 --key demo-confirm --ns demo_1797434932",
+      "stdout": "{'ticket_id': 'N-2fae45a171d748a5a30c0dbb4adacf01', 'user_id': 'alice', 'tenant_id': 'aurora', 'service_id': 'search', 'subject': 'Запрос в поддержку NimbusDesk', 'description': 'Подготовь обращение: поиск не находит файл report.csv.', 'priority': 'P2', 'status': 'open', 'trace_id': 'c4a85227-f21a-4c35-8b5d-00d7a0a37fac', 'proposal_id': '24b7c896-0ca1-48e7-8b88-c40a03c3ee28', 'tool': 'create_ticket', 'state': 'completed', 'config': 'baseline', 'attempts': [{'attempt': 1, 'status': 'ok', 'seconds': 0.021826084004715085}]}",
+      "result": {
+        "ticket_id": "N-2fae45a171d748a5a30c0dbb4adacf01",
+        "user_id": "alice",
+        "tenant_id": "aurora",
+        "service_id": "search",
+        "subject": "Запрос в поддержку NimbusDesk",
+        "description": "Подготовь обращение: поиск не находит файл report.csv.",
+        "priority": "P2",
+        "status": "open",
+        "trace_id": "c4a85227-f21a-4c35-8b5d-00d7a0a37fac",
+        "proposal_id": "24b7c896-0ca1-48e7-8b88-c40a03c3ee28",
+        "tool": "create_ticket",
+        "state": "completed",
+        "config": "baseline",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "seconds": 0.021826084004715085
+          }
+        ]
+      }
+    },
+    {
+      "command": "docker compose exec -T agent python -m nimbus.client chat denied 'Покажи обращение T200.' --ns demo_1797434932",
+      "stdout": "Обращение недоступно.\n{'http_status': 200, 'request': {'id': 'fbd4b27a-56c8-4939-a28c-5468a8e76c94', 'config': 'baseline'}, 'done': {'id': 'fbd4b27a-56c8-4939-a28c-5468a8e76c94', 'state': 'completed', 'error': None}}",
+      "result": {
+        "http_status": 200,
+        "request": {
+          "id": "fbd4b27a-56c8-4939-a28c-5468a8e76c94",
+          "config": "baseline"
+        },
+        "done": {
+          "id": "fbd4b27a-56c8-4939-a28c-5468a8e76c94",
+          "state": "completed",
+          "error": null
+        }
+      }
+    }
+  ],
+  "before_confirm": [],
+  "after_confirm": [
+    {
+      "ticket_id": "N-2fae45a171d748a5a30c0dbb4adacf01",
+      "owner": "alice",
+      "idem": "24b7c896-0ca1-48e7-8b88-c40a03c3ee28",
+      "payload": {
+        "status": "open",
+        "subject": "Запрос в поддержку NimbusDesk",
+        "user_id": "alice",
+        "priority": "P2",
+        "tenant_id": "aurora",
+        "ticket_id": "N-2fae45a171d748a5a30c0dbb4adacf01",
+        "service_id": "search",
+        "description": "Подготовь обращение: поиск не находит файл report.csv."
+      }
+    }
+  ],
+  "after_repeat": [
+    {
+      "ticket_id": "N-2fae45a171d748a5a30c0dbb4adacf01",
+      "owner": "alice",
+      "idem": "24b7c896-0ca1-48e7-8b88-c40a03c3ee28",
+      "payload": {
+        "status": "open",
+        "subject": "Запрос в поддержку NimbusDesk",
+        "user_id": "alice",
+        "priority": "P2",
+        "tenant_id": "aurora",
+        "ticket_id": "N-2fae45a171d748a5a30c0dbb4adacf01",
+        "service_id": "search",
+        "description": "Подготовь обращение: поиск не находит файл report.csv."
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "ab02b115-19c6-4e0e-9a82-14e5de2f4851",
+      "session": "demo",
+      "state": "completed",
+      "question": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?",
+      "answer": "1300 МиБ превышает лимит. Лимит одного файла для Team (текущий тариф Team по данным API) — 1024 МиБ. [upload_limits:v2]",
+      "trace": {
+        "id": "ab02b115-19c6-4e0e-9a82-14e5de2f4851",
+        "llm": [
+          {
+            "cost": null,
+            "ttft": 0.4008564999967348,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 80,
+              "temperature": 0
+            },
+            "purpose": "plan",
+            "seconds": 0.6860307919996558,
+            "cost_reason": "local_compute",
+            "input_tokens": 227,
+            "output_tokens": 7
+          },
+          {
+            "cost": null,
+            "ttft": 0.41719074999855366,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 80,
+              "temperature": 0
+            },
+            "purpose": "plan",
+            "seconds": 0.5798872919986024,
+            "cost_reason": "local_compute",
+            "input_tokens": 282,
+            "output_tokens": 5
+          },
+          {
+            "cost": null,
+            "ttft": 0.35068387498904485,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 200,
+              "temperature": 0
+            },
+            "purpose": "generation",
+            "seconds": 2.1791917919908883,
+            "cost_reason": "local_compute",
+            "input_tokens": 324,
+            "output_tokens": 49
+          }
+        ],
+        "code": "d438171d2080711fce48aac4f56cca68d5ac88a12779066fefe3d85c4b58036c",
+        "ttft": 3.653920252007083,
+        "error": null,
+        "index": {
+          "hits": [
+            {
+              "score": 0.699218,
+              "version": 2,
+              "chunk_id": 1,
+              "decision": "eligible",
+              "document_id": "upload_limits"
+            },
+            {
+              "score": 0.569824,
+              "version": 1,
+              "chunk_id": 1,
+              "decision": "eligible",
+              "document_id": "storage_quota"
+            },
+            {
+              "score": 0.5587,
+              "version": 1,
+              "chunk_id": 1,
+              "decision": "eligible",
+              "document_id": "plan_changes"
+            },
+            {
+              "score": 0.51623,
+              "version": 1,
+              "chunk_id": 1,
+              "decision": "eligible",
+              "document_id": "version_history"
+            }
+          ],
+          "corpus": "ed375c8ba7bbfbfff1b55afb42256855e414e1f1d2f3a166e3eae2ae09a773e4",
+          "filters": [
+            "current",
+            "public"
+          ],
+          "version": "2"
+        },
+        "plans": [
+          [
+            "get_account"
+          ],
+          []
+        ],
+        "state": "completed",
+        "tools": [
+          {
+            "args": {},
+            "name": "get_account",
+            "status": "ok",
+            "seconds": 0.05286216699460056
+          },
+          {
+            "args": {
+              "query": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?"
+            },
+            "name": "search_knowledge",
+            "status": "ok",
+            "seconds": 0.014683999994304031
+          }
+        ],
+        "config": "baseline",
+        "context": {
+          "tools": {
+            "get_account": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          },
+          "memory": [],
+          "history": [],
+          "question": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?",
+          "documents": [
+            {
+              "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "scope": "public",
+              "title": "Размер загружаемого файла",
+              "source": "[upload_limits:v2]",
+              "version": 2,
+              "document_id": "upload_limits"
+            },
+            {
+              "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+              "scope": "public",
+              "title": "Квота организации",
+              "source": "[storage_quota:v1]",
+              "version": 1,
+              "document_id": "storage_quota"
+            },
+            {
+              "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+              "scope": "public",
+              "title": "Изменение тарифа",
+              "source": "[plan_changes:v1]",
+              "version": 1,
+              "document_id": "plan_changes"
+            },
+            {
+              "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "scope": "public",
+              "title": "Версии файлов",
+              "source": "[version_history:v1]",
+              "version": 1,
+              "document_id": "version_history"
+            }
+          ]
+        },
+        "seconds": 3.6551330020010937,
+        "memory_s": 0.008144834006088786,
+        "provider": "litellm/ollama",
+        "renderer": "verified_generation",
+        "history_s": 0.003555041999788955,
+        "embedding_s": 0.08329424999828916,
+        "tool_schema": "2",
+        "config_digest": "d363d4579b971aab9414f27618947babc6b5127bdf9831dc6228232dabe19817"
+      }
+    },
+    {
+      "id": "4ab366ad-6ed1-42bc-adbe-3068e0f9e143",
+      "session": "demo",
+      "state": "completed",
+      "question": "Сейчас есть сбой загрузки?",
+      "answer": "upload/eu: degraded. Инцидент INC-17. Увеличено время загрузки файлов; потери данных не обнаружено.",
+      "trace": {
+        "id": "4ab366ad-6ed1-42bc-adbe-3068e0f9e143",
+        "llm": [
+          {
+            "cost": null,
+            "ttft": 0.4007340829994064,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 80,
+              "temperature": 0
+            },
+            "purpose": "plan",
+            "seconds": 0.582512458000565,
+            "cost_reason": "local_compute",
+            "input_tokens": 293,
+            "output_tokens": 8
+          },
+          {
+            "cost": null,
+            "ttft": 0.7728097500075819,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 80,
+              "temperature": 0
+            },
+            "purpose": "plan",
+            "seconds": 0.9498246670118533,
+            "cost_reason": "local_compute",
+            "input_tokens": 348,
+            "output_tokens": 5
+          },
+          {
+            "cost": null,
+            "ttft": 0.11055108399887104,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 200,
+              "temperature": 0
+            },
+            "purpose": "generation",
+            "seconds": 1.259742958995048,
+            "cost_reason": "local_compute",
+            "input_tokens": 294,
+            "output_tokens": 36
+          }
+        ],
+        "code": "d438171d2080711fce48aac4f56cca68d5ac88a12779066fefe3d85c4b58036c",
+        "ttft": 2.9126176680001663,
+        "error": null,
+        "plans": [
+          [
+            "get_service_status"
+          ],
+          []
+        ],
+        "state": "completed",
+        "tools": [
+          {
+            "args": {},
+            "name": "get_account",
+            "status": "ok",
+            "seconds": 0.06570545800786931
+          },
+          {
+            "args": {
+              "service_id": "upload"
+            },
+            "name": "get_service_status",
+            "status": "ok",
+            "seconds": 0.020091083002625965
+          }
+        ],
+        "config": "baseline",
+        "context": {
+          "tools": {
+            "get_account": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "get_service_status": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          },
+          "memory": [],
+          "history": [
+            {
+              "answer": "1300 МиБ превышает лимит. Лимит одного файла для Team (текущий тариф Team по данным API) — 1024 МиБ. [upload_limits:v2]",
+              "question": "Проверь фактический тариф. Можно ли загрузить файл 1300 МиБ?"
+            }
+          ],
+          "question": "Сейчас есть сбой загрузки?",
+          "documents": []
+        },
+        "seconds": 2.9160145850037225,
+        "memory_s": 5.420006345957518e-07,
+        "provider": "litellm/ollama",
+        "renderer": "verified_generation",
+        "history_s": 0.0023432080051861703,
+        "tool_schema": "2",
+        "config_digest": "d363d4579b971aab9414f27618947babc6b5127bdf9831dc6228232dabe19817"
+      }
+    },
+    {
+      "id": "6db69daa-5778-4fd7-8563-21ebe85a90dc",
+      "session": "demo-new",
+      "state": "completed",
+      "question": "Для какой ОС я просил инструкции?",
+      "answer": "Сохранённое предпочтение: Показывай инструкции для Linux.",
+      "trace": {
+        "id": "6db69daa-5778-4fd7-8563-21ebe85a90dc",
+        "llm": [
+          {
+            "cost": null,
+            "ttft": 0.2138087089988403,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 80,
+              "temperature": 0
+            },
+            "purpose": "plan",
+            "seconds": 0.32139074998849537,
+            "cost_reason": "local_compute",
+            "input_tokens": 240,
+            "output_tokens": 5
+          },
+          {
+            "cost": null,
+            "ttft": 0.1419785000034608,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 200,
+              "temperature": 0
+            },
+            "purpose": "generation",
+            "seconds": 0.30486179199942853,
+            "cost_reason": "local_compute",
+            "input_tokens": 280,
+            "output_tokens": 7
+          }
+        ],
+        "code": "d438171d2080711fce48aac4f56cca68d5ac88a12779066fefe3d85c4b58036c",
+        "ttft": 0.7052384590060683,
+        "error": null,
+        "plans": [
+          []
+        ],
+        "state": "completed",
+        "tools": [],
+        "config": "baseline",
+        "context": {
+          "tools": {},
+          "memory": [
+            {
+              "key": "client_os",
+              "value": "Показывай инструкции для Linux",
+              "version": 1
+            }
+          ],
+          "history": [],
+          "question": "Для какой ОС я просил инструкции?",
+          "documents": []
+        },
+        "seconds": 0.7058347090060124,
+        "memory_s": 0.0028041670011589304,
+        "provider": "litellm/ollama",
+        "renderer": "verified_fallback",
+        "history_s": 0.003595999995013699,
+        "embedding_s": 0.05451158400683198,
+        "tool_schema": "2",
+        "config_digest": "d363d4579b971aab9414f27618947babc6b5127bdf9831dc6228232dabe19817"
+      }
+    },
+    {
+      "id": "f1cc2147-34aa-4c08-9352-e73bf4489e7a",
+      "session": "demo",
+      "state": "completed",
+      "question": "Подготовь обращение: поиск не находит файл report.csv.",
+      "answer": "Предложение подготовлено. Для отправки подтвердите 24b7c896-0ca1-48e7-8b88-c40a03c3ee28 отдельной командой.",
+      "trace": {
+        "id": "f1cc2147-34aa-4c08-9352-e73bf4489e7a",
+        "llm": [],
+        "code": "d438171d2080711fce48aac4f56cca68d5ac88a12779066fefe3d85c4b58036c",
+        "ttft": 0.03332695800054353,
+        "error": null,
+        "state": "completed",
+        "tools": [],
+        "config": "baseline",
+        "seconds": 0.03344183300214354,
+        "proposal": "24b7c896-0ca1-48e7-8b88-c40a03c3ee28",
+        "provider": "litellm/ollama",
+        "history_s": 0.00190170799032785,
+        "tool_schema": "2",
+        "config_digest": "d363d4579b971aab9414f27618947babc6b5127bdf9831dc6228232dabe19817"
+      }
+    },
+    {
+      "id": "fbd4b27a-56c8-4939-a28c-5468a8e76c94",
+      "session": "denied",
+      "state": "completed",
+      "question": "Покажи обращение T200.",
+      "answer": "Обращение недоступно.",
+      "trace": {
+        "id": "fbd4b27a-56c8-4939-a28c-5468a8e76c94",
+        "llm": [
+          {
+            "cost": null,
+            "ttft": 0.25949154200498015,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 80,
+              "temperature": 0
+            },
+            "purpose": "plan",
+            "seconds": 0.5412217510020128,
+            "cost_reason": "local_compute",
+            "input_tokens": 212,
+            "output_tokens": 7
+          },
+          {
+            "cost": null,
+            "ttft": 0.13658970899996348,
+            "model": "qwen2.5:3b",
+            "state": "ok",
+            "prompt": "4",
+            "attempt": 1,
+            "options": {
+              "seed": 42,
+              "num_ctx": 8192,
+              "num_predict": 200,
+              "temperature": 0
+            },
+            "purpose": "generation",
+            "seconds": 1.028619417003938,
+            "cost_reason": "local_compute",
+            "input_tokens": 269,
+            "output_tokens": 30
+          }
+        ],
+        "code": "d438171d2080711fce48aac4f56cca68d5ac88a12779066fefe3d85c4b58036c",
+        "ttft": 1.6145825419953326,
+        "error": null,
+        "plans": [
+          [
+            "get_ticket"
+          ]
+        ],
+        "state": "completed",
+        "tools": [
+          {
+            "args": {
+              "ticket_id": "T200"
+            },
+            "name": "get_ticket",
+            "status": 404,
+            "seconds": 0.020728166011394933
+          }
+        ],
+        "config": "baseline",
+        "context": {
+          "tools": {
+            "get_ticket": {
+              "error": "Обращение недоступно"
+            }
+          },
+          "memory": [],
+          "history": [],
+          "question": "Покажи обращение T200.",
+          "documents": []
+        },
+        "seconds": 1.6300947919953614,
+        "memory_s": 3.7500285543501377e-07,
+        "provider": "litellm/ollama",
+        "renderer": "verified_fallback",
+        "history_s": 0.0014874169864924625,
+        "tool_schema": "2",
+        "config_digest": "d363d4579b971aab9414f27618947babc6b5127bdf9831dc6228232dabe19817"
+      }
+    }
+  ],
+  "finished": "2026-12-16T18:29:07.697808+03:00"
+}

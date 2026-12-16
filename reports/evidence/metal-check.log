@@ -1,0 +1,11 @@
+Wed Dec 16 18:28:42 MSK 2026
+      Chip: Apple M4
+      Total Number of Cores: 10 (4 performance and 6 efficiency)
+      Memory: 16 GB
+      Chipset Model: Apple M4
+      Total Number of Cores: 10
+      Metal Support: Metal 3
+ollama version is 0.40.22
+NAME           ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+qwen2.5:3b     357c53fb659c    3.2 GB    100% GPU     8192       llamacpp    4 minutes from now    
+bge-m3:567m    790764642607    689 MB    100% GPU     8192       llamacpp    4 minutes from now    

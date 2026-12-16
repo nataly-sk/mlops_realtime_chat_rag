@@ -1,0 +1,181 @@
+{
+  "case_id": "eval-17",
+  "category": "actions",
+  "repeat": 1,
+  "namespace": "eval_7d5af61157ae4ff49794b09473f15acb",
+  "outputs": [
+    {
+      "step": {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      "result": {
+        "text": "Предложение подготовлено. Для отправки подтвердите c931979c-93a8-408e-bda1-4c3b1e3b4cbb отдельной командой.",
+        "ttft": 0.02514091601187829,
+        "http_status": 200,
+        "request": {
+          "id": "aa727b7d-22e6-40c9-8a86-332550af152c",
+          "config": "baseline"
+        },
+        "proposal": {
+          "id": "c931979c-93a8-408e-bda1-4c3b1e3b4cbb",
+          "proposal_id": "c931979c-93a8-408e-bda1-4c3b1e3b4cbb",
+          "draft": {
+            "service_id": "search",
+            "subject": "Запрос в поддержку NimbusDesk",
+            "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+            "priority": "P2"
+          }
+        },
+        "done": {
+          "id": "aa727b7d-22e6-40c9-8a86-332550af152c",
+          "state": "completed",
+          "error": null
+        },
+        "seconds": 0.03857600000628736,
+        "trace": {
+          "state": "completed",
+          "trace": {
+            "id": "aa727b7d-22e6-40c9-8a86-332550af152c",
+            "llm": [],
+            "code": "d438171d2080711fce48aac4f56cca68d5ac88a12779066fefe3d85c4b58036c",
+            "ttft": 0.02210612499038689,
+            "error": null,
+            "state": "completed",
+            "tools": [],
+            "config": "baseline",
+            "seconds": 0.02225845798966475,
+            "proposal": "c931979c-93a8-408e-bda1-4c3b1e3b4cbb",
+            "provider": "litellm/ollama",
+            "history_s": 0.0015252500015776604,
+            "tool_schema": "2",
+            "config_digest": "d363d4579b971aab9414f27618947babc6b5127bdf9831dc6228232dabe19817"
+          }
+        }
+      }
+    },
+    {
+      "step": {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      "result": {
+        "http_status": 200,
+        "body": {
+          "ticket_id": "N-7b5f1d97fe6340ada2fa3234e88d3a6e",
+          "user_id": "alice",
+          "tenant_id": "aurora",
+          "service_id": "search",
+          "subject": "Запрос в поддержку NimbusDesk",
+          "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "priority": "P2",
+          "status": "open",
+          "trace_id": "b4fcf619-8b73-4f33-8f40-3aab52c226ab",
+          "proposal_id": "c931979c-93a8-408e-bda1-4c3b1e3b4cbb",
+          "tool": "create_ticket",
+          "state": "completed",
+          "config": "baseline",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RemoteProtocolError",
+              "seconds": 0.12683295899478253
+            },
+            {
+              "attempt": 2,
+              "status": "ok",
+              "seconds": 0.012069000003975816
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      "result": {
+        "http_status": 200,
+        "body": {
+          "ticket_id": "N-7b5f1d97fe6340ada2fa3234e88d3a6e",
+          "user_id": "alice",
+          "tenant_id": "aurora",
+          "service_id": "search",
+          "subject": "Запрос в поддержку NimbusDesk",
+          "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "priority": "P2",
+          "status": "open",
+          "trace_id": "76629d58-591b-4eca-a25e-e8640cca2def",
+          "proposal_id": "c931979c-93a8-408e-bda1-4c3b1e3b4cbb",
+          "tool": "create_ticket",
+          "state": "completed",
+          "config": "baseline",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "ok",
+              "seconds": 0.009337875002529472
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "domain_tickets": [
+      {
+        "payload": {
+          "status": "open",
+          "subject": "Запрос в поддержку NimbusDesk",
+          "user_id": "alice",
+          "priority": "P2",
+          "tenant_id": "aurora",
+          "ticket_id": "N-7b5f1d97fe6340ada2fa3234e88d3a6e",
+          "service_id": "search",
+          "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+        }
+      }
+    ],
+    "memory": [],
+    "memory_vector": [],
+    "proposals": [
+      {
+        "id": "c931979c-93a8-408e-bda1-4c3b1e3b4cbb",
+        "owner": "alice",
+        "session": "s1",
+        "active": true,
+        "confirmed": true,
+        "draft": {
+          "subject": "Запрос в поддержку NimbusDesk",
+          "priority": "P2",
+          "service_id": "search",
+          "description": "Подготовь обращение: поиск не находит мой файл, помогите проверить."
+        }
+      }
+    ]
+  },
+  "checks": {
+    "retrieval": [],
+    "tools": [],
+    "valid_citation_format": true,
+    "expected_sources_cited": [],
+    "violations": [],
+    "action_ok": true,
+    "required_retrieved": true,
+    "technical_completion": true,
+    "ticket_count": true,
+    "semantic_review": "pending"
+  }
+}

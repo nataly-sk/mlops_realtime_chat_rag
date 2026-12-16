@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>NimbusDesk · трасса</title>
+<h1>Трасса запроса NimbusDesk</h1>
+<form id="query">
+<label>ID <input id="rid" required></label>
+<label>Токен <input id="token" type="password" required></label>
+<label>Пространство <input id="ns" value="main" required></label>
+<button>Открыть</button>
+</form><pre id="view"></pre>
+<script>
+document.getElementById("query").onsubmit = async (event) => {
+  event.preventDefault();
+  const val = id => document.getElementById(id).value;
+  const result = await fetch("/traces/" + encodeURIComponent(val("rid")), {
+    headers: {Authorization: "Bearer " + val("token"), "X-Namespace": val("ns")}
+  });
+  document.getElementById("view").textContent = JSON.stringify(await result.json(), null, 2);
+};
+</script>
+</html>

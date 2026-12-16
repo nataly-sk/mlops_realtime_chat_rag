@@ -1,0 +1,12 @@
+.env
+.git
+.agents
+.aws
+artifacts
+__pycache__
+.venv
+
+reports
+.models
+results
+**/__pycache__

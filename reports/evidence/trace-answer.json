@@ -1,0 +1,150 @@
+{
+  "state": "completed",
+  "trace": {
+    "id": "a453e626-a36b-4686-9a70-fe5cc96911ce",
+    "llm": [
+      {
+        "cost": null,
+        "ttft": 0.2422155410022242,
+        "model": "qwen2.5:3b",
+        "state": "ok",
+        "prompt": "4",
+        "attempt": 1,
+        "options": {
+          "seed": 42,
+          "num_ctx": 8192,
+          "num_predict": 80,
+          "temperature": 0
+        },
+        "purpose": "plan",
+        "seconds": 0.35818137500609737,
+        "cost_reason": "local_compute",
+        "input_tokens": 218,
+        "output_tokens": 5
+      },
+      {
+        "cost": null,
+        "ttft": 0.2853568330028793,
+        "model": "qwen2.5:3b",
+        "state": "ok",
+        "prompt": "4",
+        "attempt": 1,
+        "options": {
+          "seed": 42,
+          "num_ctx": 8192,
+          "num_predict": 200,
+          "temperature": 0
+        },
+        "purpose": "generation",
+        "seconds": 1.4177929589932319,
+        "cost_reason": "local_compute",
+        "input_tokens": 303,
+        "output_tokens": 37
+      }
+    ],
+    "code": "d438171d2080711fce48aac4f56cca68d5ac88a12779066fefe3d85c4b58036c",
+    "ttft": 1.8927450429910095,
+    "error": null,
+    "index": {
+      "hits": [
+        {
+          "score": 0.697244,
+          "version": 2,
+          "chunk_id": 1,
+          "decision": "eligible",
+          "document_id": "upload_limits"
+        },
+        {
+          "score": 0.630082,
+          "version": 1,
+          "chunk_id": 1,
+          "decision": "eligible",
+          "document_id": "storage_quota"
+        },
+        {
+          "score": 0.554148,
+          "version": 2,
+          "chunk_id": 1,
+          "decision": "eligible",
+          "document_id": "api_limits"
+        },
+        {
+          "score": 0.525811,
+          "version": 1,
+          "chunk_id": 1,
+          "decision": "eligible",
+          "document_id": "version_history"
+        }
+      ],
+      "corpus": "ed375c8ba7bbfbfff1b55afb42256855e414e1f1d2f3a166e3eae2ae09a773e4",
+      "filters": [
+        "current",
+        "public"
+      ],
+      "version": "2"
+    },
+    "plans": [
+      []
+    ],
+    "state": "completed",
+    "tools": [
+      {
+        "args": {
+          "query": "Пройдёт ли один файл 1025 МиБ на Team?"
+        },
+        "name": "search_knowledge",
+        "status": "ok",
+        "seconds": 0.005090916994959116
+      }
+    ],
+    "config": "baseline",
+    "context": {
+      "tools": {},
+      "memory": [],
+      "history": [],
+      "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+      "documents": [
+        {
+          "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+          "scope": "public",
+          "title": "Размер загружаемого файла",
+          "source": "[upload_limits:v2]",
+          "version": 2,
+          "document_id": "upload_limits"
+        },
+        {
+          "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+          "scope": "public",
+          "title": "Квота организации",
+          "source": "[storage_quota:v1]",
+          "version": 1,
+          "document_id": "storage_quota"
+        },
+        {
+          "body": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+          "scope": "public",
+          "title": "Ограничения API",
+          "source": "[api_limits:v2]",
+          "version": 2,
+          "document_id": "api_limits"
+        },
+        {
+          "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+          "scope": "public",
+          "title": "Версии файлов",
+          "source": "[version_history:v1]",
+          "version": 1,
+          "document_id": "version_history"
+        }
+      ]
+    },
+    "seconds": 1.8939779590000398,
+    "memory_s": 0.008653124998090789,
+    "provider": "litellm/ollama",
+    "renderer": "verified_generation",
+    "history_s": 0.0034945410006912425,
+    "embedding_s": 0.0704594580020057,
+    "tool_schema": "2",
+    "config_digest": "d363d4579b971aab9414f27618947babc6b5127bdf9831dc6228232dabe19817"
+  }
+}

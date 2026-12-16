@@ -1,0 +1,5 @@
+services:
+  agent:
+    environment:
+      MOCK: "1"
+      LAB: "1"

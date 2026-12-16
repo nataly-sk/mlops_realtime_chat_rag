@@ -1,0 +1,8 @@
+model: ${oc.env:LLM_MODEL,qwen2.5:3b}
+embedding: ${oc.env:EMBEDDING_MODEL,bge-m3:567m}
+chat_alias: nimbus-chat
+num_ctx: 8192
+num_predict: 200
+temperature: 0
+seed: 42
+prompt_version: "4"

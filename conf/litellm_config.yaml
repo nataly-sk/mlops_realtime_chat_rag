@@ -1,0 +1,10 @@
+model_list:
+  - model_name: nimbus-chat
+    litellm_params:
+      model: os.environ/UPSTREAM_MODEL
+      api_base: os.environ/LLM_BASE_URL
+      api_key: os.environ/LLM_API_KEY
+general_settings:
+  master_key: os.environ/TOKEN_GATEWAY
+router_settings:
+  num_retries: 0
